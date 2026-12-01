@@ -59,9 +59,6 @@ sources:
   - id: openwiki-source-bd29e79613d5f366a00068f5
     resource: repo://libs/standard-tests/langchain_tests/base.py
 generated: { by: "openwiki/0.5.0", at: "2026-11-28T08:14:57.553Z" }
-verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-28T08:14:57.553Z
 ---
 
 ## Overview

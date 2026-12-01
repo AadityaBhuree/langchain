@@ -3,6 +3,9 @@ type: "Operations Reference"
 title: "CI/CD Operations and Release Management"
 description: "Operational runbook for CI/CD workflows, troubleshooting, and release procedures."
 tags: [ci, cd, release, automation, github-actions, pypi]
+verified:
+  - by: openwiki/0.5.0
+    at: 2026-12-01T08:22:28.733Z
 sources:
   - id: openwiki-source-6445599f26c9a35886c1c46e
     resource: repo://.github/PULL_REQUEST_TEMPLATE.md
@@ -20,12 +23,8 @@ sources:
     resource: repo://.github/workflows/pr_labeler.yml
   - id: openwiki-source-12805fbf767dc2a3e238645e
     resource: repo://.github/workflows/pr_lint.yml
-generated: { by: "openwiki/0.5.0", at: "2026-11-13T08:16:35.902Z" }
-verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-24T08:17:18.845Z
+generated: { by: "openwiki/0.5.0", at: "2026-12-01T08:22:28.733Z" }
 ---
-
 
 ## Overview
 
@@ -74,6 +73,9 @@ The script analyzes git diffs to determine which directories need testing. It:
 
 4. **Handles large diffs**
    - If ≥300 files changed (diff truncation), runs all tests to ensure no test skips occur due to incomplete information
+
+5. **Configures performance benchmarks**
+   - CPU simulation mode is default for most packages; walltime mode for CPU-intensive packages: `libs/core`, `libs/partners/fireworks`, `libs/partners/openai`
 
 ### Output: Dynamic Test Matrix
 
@@ -200,64 +202,71 @@ Uses concurrency group per PR number with separate handling:
 
 ---
 
-## PR Requirements & Conventional Commits
+## PR Requirements and Conventions
 
-### PR Title Format (Conventional Commits 1.0.0)
+### Pull Request Checklist
 
-All PRs must use the format: `<type>[optional scope]: <description>`
+All PRs must follow these requirements:
 
-**Allowed Types:**
-- `feat` — new feature (MINOR bump)
-- `fix` — bug fix (PATCH bump)
-- `docs` — documentation only
-- `style` — formatting/linting (no code change)
-- `refactor` — code change (no feature/fix)
-- `perf` — performance improvement
-- `test` — add/fix tests
-- `build` — build system changes
-- `ci` — CI/CD configuration changes
-- `chore` — other changes
-- `revert` — revert previous commit
-- `release` — version release
-- `hotfix` — urgent fix
+1. **Title Format:** Conventional Commits 1.0.0
+   - Format: `<type>[optional scope]: <description>`
+   - Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`, `release`, `hotfix`
+   - Allowed scopes: `core`, `langchain`, `langchain-classic`, `model-profiles`, `standard-tests`, `text-splitters`, docs, all partner names (`anthropic`, `openai`, `fireworks`, etc.), and infrastructure keywords (`infra`, `deps`, `partners`)
+   - Breaking changes: Append `!` after type/scope (e.g., `feat!: drop Python 3.10 support` → MAJOR version bump)
+   - Examples:
+     - `feat(core): add multi-tenant support` → MINOR
+     - `fix(openai): resolve token counting error` → PATCH
+     - `docs: update API examples`
+     - `chore(deps): update dependencies`
 
-**Allowed Scopes (optional but recommended):**
-Core packages: `core`, `langchain`, `langchain-classic`, `model-profiles`, `standard-tests`, `text-splitters`
-Partner packages: `anthropic`, `chroma`, `deepseek`, `exa`, `fireworks`, `groq`, `huggingface`, `mistralai`, `nomic`, `ollama`, `openai`, `openrouter`, `perplexity`, `qdrant`, `typesafe`, `xai`
-Infrastructure: `infra`, `deps`, `partners`, `docs`
+2. **Issue Linkage**
+   - External PRs must include `Fixes #issue-number` or `Fixes #discussion-number` at the top
+   - Auto-closes linked issue on merge
+   - All external PRs require prior maintainer approval (assigned to issue)
 
-**Breaking Changes:**
-- Append `!` after type/scope: `feat(core)!: remove deprecated API`
-- Requires major version bump (MAJOR)
+3. **Code Quality Checks**
+   - Run `make format && make lint && make test` from modified package directory
+   - CI will not pass without these passing locally
+   - Pre-commit hooks enforce formatting and basic validation
 
-### PR Description Requirements
+4. **Description Guidelines**
+   - Write 1–2 sentences: who benefits, what problem, how it's solved
+   - Include release note if net-new feature or behavior-changing bugfix
+   - Describe breaking changes if applicable
+   - Note any dependencies on other PRs (`Depends on #PR_NUMBER`)
 
-1. **Issue linking** (required for external contributors)
-   - Start with `Fixes #<issue-number>` — auto-closes issue on merge
-   - Link to approved solution before working
+5. **Scope Restrictions**
+   - PRs should touch only one package unless absolutely necessary
+   - Do not update `uv.lock` or add dependencies to `pyproject.toml` without maintainer approval
+   - Each partner package is independently versioned; changes must be isolated
 
-2. **Concise description**
-   - 1-2 sentences explaining who benefits, what problem it solves
-   - Prefer user story over lengthy summary
-   - Note any breaking changes clearly
-   - Document dependencies on other PRs
+---
 
-3. **Release notes** (required for features/breaking bugfixes)
-   - Provide user-visible change in release-note-ready language
-   - Omit for chores, refactors, test-only changes
+## Pre-Commit Hooks
 
-### PR Validation Checklist
+### Workflow: `.pre-commit-config.yaml`
 
-1. **Local testing required**
-   - Run `make format`, `make lint`, `make test` before pushing
-   - PR fails CI review unless these three pass in CI
+Local validation before commit using pre-commit framework:
 
-2. **Scope limits**
-   - Avoid touching multiple packages unless necessary
-   - Keep PRs focused for faster review and clearer CI output
+1. **Standard Hooks** (repo: `pre-commit-hooks`)
+   - Prevent direct commits to `master` branch
+   - Validate YAML syntax
+   - Validate TOML syntax
+   - Ensure files end with newline
+   - Remove trailing whitespace
 
-3. **No dependency changes without approval**
-   - Don't update `uv.lock` files or `pyproject.toml` dependencies without explicit maintainer permission
+2. **Text Normalization** (repo: `texthooks`)
+   - Replace curly quotes with straight quotes
+   - Replace non-breaking spaces with regular spaces
+
+3. **Per-Package Formatting and Linting** (local hooks)
+   - Each package gets dedicated hook: `make -C libs/{package} format lint`
+   - Automatically runs on files matching package path patterns
+   - Examples:
+     - `libs/core/` changes → `make -C libs/core format lint`
+     - `libs/partners/anthropic/` changes → `make -C libs/partners/anthropic format lint`
+
+Install hooks locally: `pre-commit install`
 
 ---
 
@@ -265,21 +274,11 @@ Infrastructure: `infra`, `deps`, `partners`, `docs`
 
 ### Workflow: `integration_tests.yml`
 
-Runs daily integration tests against partner libraries using live API credentials. This workflow tests the full LangChain ecosystem—not just unit tests but real API interactions.
+Runs daily with live API credentials to catch breaking changes in external dependencies.
 
-**Trigger:** 
-- Daily at 1:00 PM UTC (scheduled via cron)
-- Manual trigger via `workflow_dispatch` with flexible library selection
+**Trigger:** Daily at 1:00 PM UTC, manual dispatch from UI
 
-**Key Features:**
-- Connects to real APIs: OpenAI, Anthropic, Fireworks, Groq, Mistral, XAI, Google Vertex AI, Google GenAI, AWS
-- Uses live repository secrets for API keys
-- Only runs on main repo (forks can trigger manually but don't run on schedule)
-- Supports exclude lists and Python version overrides
-
-### Matrix Configuration
-
-Default libraries tested daily:
+**Default Libraries** (daily run):
 - `libs/partners/openai`
 - `libs/partners/anthropic`
 - `libs/partners/fireworks`
@@ -290,570 +289,388 @@ Default libraries tested daily:
 - `libs/partners/google-genai`
 - `libs/partners/aws`
 
-**Python versions (default):** 3.11, 3.14
+**Dispatch Inputs:**
+- **working-directory**: Select single library or `all` (default)
+- **exclude**: Comma-separated short names to exclude from `all` run
+- **python-version-override**: Override default Python 3.11, 3.14 matrix
+- **working-directory-override**: Manual path override
 
-**Manual run options:**
-- Run all libraries or select one
-- Exclude specific libraries from "all" runs
-- Override Python version matrix
-
-### Integration Test Execution
-
-Per library:
-1. Check out repository
-2. Set up Python and UV
-3. Sync dependencies with `uv sync --group test --group test_integration`
-4. Execute `make integration_tests` (defined in each package's Makefile)
-5. Live API keys injected from repository secrets
+**Matrix Test Execution:**
+- Each library × Python version combination runs in parallel
+- Installs package with test and integration test dependencies
+- Executes `make integration_tests` with live API keys from GitHub secrets
+- Runs only on main repository (fork runs skip scheduled execution)
 
 ---
 
-## Release Workflow: Publishing to PyPI
+## Release Workflow: `_release.yml`
 
-### Workflow: `_release.yml`
+Publishes LangChain packages to PyPI with comprehensive safety gates. Manually triggered via GitHub UI.
 
-Manually triggered workflow that builds, tests, and publishes LangChain packages to PyPI with multiple safety gates.
+### Release Workflow Structure
 
-**Trigger:** Manual `workflow_dispatch` with inputs for package, version, and optional bypasses
+```
+build (validate version, build wheel)
+  ↓
+release-notes (generate changelog from git log)
+  ↓
+pre-release-checks (run tests on built wheel)
+  ├── test-pypi-publish (publish to test.pypi.org)
+  │
+  ├── test-prior-published-packages-against-new-core (libs/core only: test with anthropic, openai partners)
+  │
+  └── test-dependents (libs/core & langchain_v1 only: test external packages like deepagents)
+  
+  publish (to PyPI)
+  ↓
+  mark-release (create GitHub tag and release)
+```
 
-**Approval:** Requires Release environment approval (prevents accidental releases)
+### Release Inputs
 
-**Dropdown Packages:**
-- Core: `core`, `langchain`, `langchain_v1`, `text-splitters`, `standard-tests`, `model-profiles`
-- Partners: `anthropic`, `chroma`, `deepseek`, `exa`, `fireworks`, `groq`, `huggingface`, `mistralai`, `nomic`, `ollama`, `openai`, `openrouter`, `perplexity`, `qdrant`, `typesafe`, `xai`
+Manual workflow dispatch accepts:
 
-### Release Jobs
+1. **working-directory** (required)
+   - Dropdown list of all packages: `core`, `langchain`, `langchain_v1`, `text-splitters`, `standard-tests`, `model-profiles`, `anthropic`, `openai`, etc.
+   - Resolves to full path: `libs/{name}` or `libs/partners/{name}`
+   - Special mappings: `langchain` → `langchain-classic`, `langchain_v1` → `langchain`, `standard-tests` → `langchain-tests`
 
-#### 1. Build Job (`build`)
+2. **working-directory-override** (optional)
+   - Manual full path (e.g., `libs/partners/partner-xyz`) overrides dropdown
 
-**Role:** Construct distribution package and validate version
+3. **release-version** (required)
+   - New version number (e.g., `1.5.3`, `1.5.0a1`, `1.5.0.post1`)
+   - Must match version in `pyproject.toml` for selected package
+   - Format: PEP 440 (e.g., `MAJOR.MINOR.PATCH`, pre-releases like `1.5.0a1`, post-releases like `1.5.0.post1`)
 
-**Security:** Runs in isolated Release environment with read-only permissions; release job has separate permissions to prevent credential sharing
+4. **dangerous-nonmaster-release** (optional, default: false)
+   - Set `true` to release from non-master branch (hotfix only)
+   - Requires explicit intention and is flagged in job summary
 
-**Steps:**
-1. Check branch: must be `master` (or `dangerous-nonmaster-release` bypassed)
-2. Validate version against `pyproject.toml`
-3. Check PyPI: version must not already exist (fails if duplicate or unreachable)
-4. Build distribution with `uv build` (creates `.whl` and `.tar.gz`)
-5. Compute SHA256 checksums for artifact verification
-6. Upload artifact for downstream jobs
+5. **allow-prereleases** (optional, default: false)
+   - Passes `--prerelease=allow` to dependency resolution
+   - Use only when releasing prerelease version with prerelease transitive deps
 
-**Outputs:** `pkg-name` (e.g., `langchain-openai`), `version` (e.g., `0.1.5`), `dist-sha256sums`
+6. **skip-prior-published-package-checks** (optional for core releases)
+   - Skip backward-compat tests with specific partner: `none` (default), `anthropic`, `openai`, `all`
 
-**Safety Gates:**
-- Fails if requested release version doesn't match `pyproject.toml`
-- Fails if version already published on PyPI (prevents re-publishing)
-- **Fails closed** if PyPI is unreachable: aborts rather than assuming version is free
+7. **release-notes** (optional)
+   - Custom text prepended to auto-generated release notes
 
-**Version Format (PEP 440):**
-- Standard releases: `1.0.0`, `2.1.3`
-- Pre-releases: `1.0.0a1`, `1.0.0b2`, `1.0.0rc1`
-- Post-releases: `1.0.0.post1`
-- Dev releases: `1.0.0.dev0`
+### Job: `build`
 
-#### 2. Release Notes Job (`release-notes`)
+Validates package version and builds distributable wheel.
 
-**Role:** Generate changelog and validate tag state
-
-**Dependency:** Must run after `build` (validates version/tag state)
-
-**Steps:**
-1. Check out langchain repository with full history
-2. Validate git tag doesn't already exist for this version
-3. For pre-releases: find latest matching base version tag; fall back to latest tag
-4. For regular releases: construct tag from `pkg-name==version`
-5. Generate release notes: `git log --format="%s" PREV_TAG..HEAD -- WORKING_DIR`
-6. Handle first-ever releases (no previous tag)
-
-**Outputs:** `release-body` (formatted git log for GitHub release)
-
-#### 3. Pre-Release Checks Job (`pre-release-checks`)
-
-**Role:** Validate package works before publishing
-
-**Dependency:** Requires build, release-notes
-
-**Timeout:** 20 minutes
-
-**No Caching:** Intentionally disables dependency cache to catch missing dependencies that would silently pass with cache
+**Environment:** `Release` (approval-gated, isolated permissions)
 
 **Steps:**
+1. Check `pyproject.toml` version matches release input (or use input as override)
+2. Query PyPI per-version endpoint to verify version doesn't already exist
+   - HTTP 200 → version published, fail (no re-release)
+   - HTTP 404 → version available, proceed
+   - Any error → fail closed (assume version exists; prevents accidental re-publish)
+3. Build distribution wheel and sdist using `uv build`
+4. Compute SHA256 checksums for all artifacts
+5. Upload artifacts for downstream jobs
 
-1. **Install and import package from wheel**
-   - Download built wheel from artifact
-   - Create venv and install wheel with optional `--prerelease=allow` flag (for alpha releases with prerelease deps)
-   - Import package to verify it loads: `import <package>` and list exports
+**Outputs:**
+- `pkg-name`: Package name from `pyproject.toml` (e.g., `langchain-core`)
+- `version`: Release version
+- `dist-sha256sums`: SHA256 checksums for all distribution files
 
-2. **Sync test dependencies**
-   - Install unit test dependencies: `uv sync --group test`
+### Job: `release-notes`
 
-3. **Re-install package to ensure built wheel is used**
-   - Re-install the built wheel to overwrite any local development version
-
-4. **Check for prerelease dependency versions**
-   - Runs `check_prerelease_dependencies.py` script
-   - Blocks stable releases if any dependencies allow prerelease versions
-   - Allows prerelease dependencies only for prerelease versions of the package itself
-
-5. **Run unit tests**
-   - Execute `make tests` against the installed package
-
-6. **Test against minimum supported dependency versions**
-   - Extracts minimum versions from `pyproject.toml` using `get_min_versions.py`
-   - Force-reinstalls dependencies at minimum supported versions
-   - Runs tests again: `make tests PYTEST_EXTRA="-q -k 'not test_serdes'"`
-   - Skips `test_serdes` (serialization behavior may differ across versions)
-
-7. **Run integration tests** (partner packages only)
-   - Only runs if `EFFECTIVE_WORKING_DIR` starts with `libs/partners/`
-   - Syncs integration test dependencies: `uv sync --group test --group test_integration`
-   - Injects live API credentials from repository secrets
-   - Executes `make integration_tests`
-
-**API Credentials Injected (for partner packages):**
-LangSmith, OpenAI (with Azure deployments), Anthropic, Google Cloud (Vertex AI, Search), Mistral, Groq, Huggingface, EXA, Nomic, WatsonX, Astra DB, Elasticsearch, MongoDB Atlas, Upstage, Fireworks, XAI, DeepSeek, Ollama, OpenRouter
-
-#### 4. TestPyPI Publish Job (`test-pypi-publish`)
-
-**Role:** Publish to staging PyPI (`test.pypi.org`) for final validation before production release
-
-**Dependency:** Requires build, release-notes, pre-release-checks
-
-**Security:** Uses trusted publishing via OIDC token (no hardcoded API keys)
+Generates changelog from git commit history.
 
 **Steps:**
-1. Download wheel artifact
-2. Verify artifact checksums match build job output
-3. Publish to `test.pypi.org/legacy/` with:
-   - `--skip-existing`: allows re-runs without failure (idempotent)
-   - `--verbose` and `--print-hash`: audit trail
-   - `attestations: false`: workaround for gh-action-pypi-publish v1.11.0+ default enablement
+1. Validate git tag doesn't exist (prevents duplicate releases)
+2. Determine previous tag:
+   - For pre-releases (e.g., `1.5.0a1`): Look for base version (`1.5.0`) or any prior release
+   - For regular releases: Compute from previous patch version or find latest chronologically
+   - For first ever release: No previous tag, use repository root commit
+3. Generate release body from git log: `git log PREV_TAG..HEAD -- {working-dir}`
+4. Prepend optional custom release-notes input
 
-#### 5. Test Prior Published Packages Against New Core
+**Output:** `release-body` for GitHub release
 
-**Role:** Validates new core release maintains backward compatibility with published partners
+### Job: `pre-release-checks`
 
-**Trigger:** Only runs for `libs/core` releases
+Validates package quality before PyPI publication.
 
-**Dependency:** Requires build, release-notes, test-pypi-publish, pre-release-checks
-
-**Matrix:** Tests `anthropic` and `openai` partners (highest integration surface with core)
-
-**Process per partner:**
-
-1. **Identify latest published partner version**
-   - Query PyPI JSON API for non-yanked final releases (PEP 440 normalized)
-   - Fail closed if PyPI unreachable
-
-2. **Verify git tag exists**
-   - Ensures PyPI release has a corresponding git tag: `git ls-remote --exit-code --tags origin <TAG>`
-
-3. **Fetch and check out published partner code**
-   - Shallow-fetch just that tag
-   - Remove current partner code and `standard-tests/`
-   - Check out partner at published tag
-
-4. **Install and test against new core**
-   - Sync partner's test dependencies: `uv sync --group test --group test_integration`
-   - Install newly-built core wheel: `uv pip install ../../core/dist/*.whl`
-   - Run partner unit tests: `make test`
-   - Run partner integration tests: `make integration_tests` (with live API keys)
-
-**Skip options:**
-- `skip-prior-published-package-checks` input allows skipping checks:
-  - `none` (default) — run all partner checks
-  - `anthropic` or `openai` — skip that partner check
-  - `all` — skip all backward-compatibility checks
-
-#### 6. Test Dependents Job (`test-dependents`)
-
-**Role:** Validates new core/langchain_v1 release doesn't break external projects that depend on them
-
-**Trigger:** Only runs for `libs/core` and `libs/langchain_v1` releases
-
-**Dependency:** Requires build, release-notes, test-pypi-publish, pre-release-checks
-
-**Current External Projects:**
-- `deepagents` (from `langchain-ai/deepagents` repo)
-
-**Matrix:** Python 3.11, 3.13
-
-**Process per external project:**
-1. Check out LangChain repository
-2. Check out external project repository in parallel
-3. Set up Python and uv in LangChain context
-4. Download built core/langchain_v1 wheel
-5. Navigate to external project's working directory
-6. Sync its test dependencies: `uv sync --group test`
-7. Override with newly-built wheel: `uv pip install $GITHUB_WORKSPACE/dist/*.whl`
-8. Run tests: `make test`
-
-**Extensible:** Add more external projects to the matrix when new dependencies are identified
-
-#### 7. Publish to PyPI Job (`publish`)
-
-**Role:** Final production publication to `pypi.org`
-
-**Dependency:** Requires all upstream jobs to pass or skip (build, release-notes, test-pypi-publish, pre-release-checks, test-dependents, test-prior-published-packages-against-new-core)
-
-**Security:** 
-- Uses trusted publishing via OIDC token (no hardcoded API keys)
-- PyPI trusts GitHub OIDC identity to verify package ownership
-- No credentials stored or transmitted in workflow
+**Key Feature:** Intentionally disables caching to catch missing dependencies.
 
 **Steps:**
-1. Download and verify wheel artifact checksums
-2. Publish to `pypi.org` using `pypa/gh-action-pypi-publish` action
-3. Logs verbose output and file hashes for audit trail
+1. Install wheel from built artifact
+2. Run `make tests` with unit test dependencies
+3. Check for prerelease versions in dependency tree (fail if found unless this is a prerelease)
+4. Run unit tests with minimum supported dependency versions (e.g., minimum Python, minimum Pydantic)
+5. For partner packages: Import integration test dependencies and run `make integration_tests` with live API keys
+6. Verify no uncommitted changes in working directory
 
-#### 8. Mark Release Job (`mark-release`)
+### Job: `test-pypi-publish`
 
-**Role:** Create git tag and GitHub release after successful production publish
+Publishes package to test.pypi.org to verify packaging and metadata.
 
-**Dependency:** Requires publish job completion
+**Features:**
+- Uses `--skip-existing: true` to allow re-runs without failure
+- Uses trusted publishing via OIDC (no PyPI token in secrets)
+- Verifies artifact checksums match build job checksums
+- Disables attestations (gh-action-pypi-publish v1.11.0 workaround)
+
+### Job: `test-prior-published-packages-against-new-core`
+
+**Only runs for `libs/core` releases**
+
+Validates backward compatibility by testing the new unreleased core against previously published partner versions.
+
+**Matrix:** `anthropic`, `openai`
 
 **Steps:**
+1. Fetch latest non-yanked published version of partner from PyPI
+2. Verify git tag exists in repository for that version
+3. Shallow-clone partner code at that published tag
+4. Install new unreleased core wheel
+5. Run unit and integration tests to ensure API compatibility
 
-1. **Create git tag and push**
-   - Tag format: `<package-name>==<version>` (e.g., `langchain-core==0.1.5`)
-   - Used by release notes job to compute changelogs
+**Skip Option:** `skip-prior-published-package-checks=anthropic|openai|all` bypasses specific partners
 
-2. **Create GitHub release**
-   - Uses git tag as release ID
-   - Includes changelog body (computed by release-notes job from `git log`)
-   - Attaches distribution files: `.whl` and `.tar.gz` from artifact
-   - Sets `makeLatest: true` only for `langchain-core` releases (primary package)
+### Job: `test-dependents`
+
+**Only runs for `libs/core` and `libs/langchain_v1` releases**
+
+Tests external packages that depend on core/langchain against the new release.
+
+**Matrix:** Packages like `deepagents` from external repos; Python 3.11, 3.13
+
+**Steps:**
+1. Check out external package repository (e.g., `langchain-ai/deepagents`)
+2. Install test dependencies
+3. Override with new unreleased core/langchain wheel
+4. Run `make test` to catch breaking API changes
+
+### Job: `publish`
+
+Publishes package to PyPI (production).
+
+**Requirements:**
+- All prior jobs must pass or skip (`test-dependents` and `test-prior-published-packages-against-new-core` skip for non-core)
+- Trusted publishing via OIDC
+- Verifies artifact checksums before publishing
+
+### Job: `mark-release`
+
+Creates GitHub tag and release.
+
+**Steps:**
+1. Create git tag: Format `{package-name}=={version}` (e.g., `langchain-core==1.8.6`)
+2. Create GitHub release with:
+   - Tag from step 1
+   - Release body from `release-notes` job
+   - Attached distribution files (.whl, .tar.gz)
+   - `makeLatest=true` only for `langchain-core` releases
+   - Commit SHA from release dispatch
 
 ---
 
-## Hotfixes: Emergency Release Process
+## Versioning Strategy
 
-### When to Use Hotfixes
+### Per-Package Semantic Versioning
 
-Hotfixes are **critical patches** that must be released immediately to production to fix:
-- Security vulnerabilities
-- Breaking bugs affecting production usage
-- Data corruption issues
-- High-impact API problems
+Each package is independently versioned using **Semantic Versioning 2.0.0** (MAJOR.MINOR.PATCH):
 
-Do **not** use hotfixes for:
-- Normal feature development
-- Non-critical bug fixes
-- Dependency updates
-- Performance improvements
+**Version Location:**
+- Stored in `pyproject.toml` for each package: `version = "1.5.3"`
+- Example paths:
+  - `libs/core/pyproject.toml` → `langchain-core` version
+  - `libs/langchain_v1/pyproject.toml` → `langchain` version
+  - `libs/partners/openai/pyproject.toml` → `langchain-openai` version
+
+**Version Bump Rules** (from Conventional Commits title):
+
+| Conventional Commit Type | Version Bump | Example |
+|--------------------------|--------------|---------|
+| `feat(scope): ...` | MINOR | 1.5.0 → 1.6.0 |
+| `fix(scope): ...` | PATCH | 1.5.0 → 1.5.1 |
+| `feat!(scope): ...` or `feat(scope)!: ...` | MAJOR | 1.5.0 → 2.0.0 |
+| Other types (`docs`, `chore`, `style`, etc.) | No version bump | —
+| `hotfix(scope): ...` | PATCH (from non-master branch) | 1.5.1 → 1.5.2 |
 
 ### Hotfix Release Process
 
-1. **Create hotfix branch from master**
-   ```bash
-   git checkout -b hotfix/issue-description
-   ```
+For critical patches from non-master branches:
 
-2. **Implement fix** with appropriate test coverage
-   - Keep changes minimal and focused
-   - Run `make format`, `make lint`, `make test` locally
-   - Create PR with `hotfix(scope): description` title
+1. Create hotfix branch from release tag (e.g., `hotfix/core-1.5.1`)
+2. Create PR with title `hotfix(scope): description`
+3. Trigger release workflow with:
+   - **working-directory**: Target package
+   - **release-version**: PATCH bump (e.g., `1.5.1` → `1.5.2`)
+   - **dangerous-nonmaster-release**: `true` (flags the bypass)
+4. After publish, **merge hotfix branch back to master** with PR title `chore: merge hotfix/core-1.5.2`
 
-3. **Bump patch version** in `pyproject.toml`
-   - Change `version = "1.2.3"` to `version = "1.2.4"`
-   - Use only PATCH bumps for hotfixes (never MINOR/MAJOR)
+### Pre-Release Versions
 
-4. **Merge to master** after PR approval
+Format: `MAJOR.MINOR.PATCHpreX` or `MAJOR.MINOR.PATCHrcX` (e.g., `1.5.0a1`, `1.5.0b2`, `1.5.0rc3`)
 
-5. **Trigger release workflow** with `dangerous-nonmaster-release=false`
-   - Use standard release flow if merging to master first
-   - If releasing from hotfix branch: set `dangerous-nonmaster-release=true` and **create follow-up PR to master** to merge hotfix back
+**Use cases:**
+- Alpha releases: `1.5.0a1`, `1.5.0a2`, ...
+- Beta releases: `1.5.0b1`, `1.5.0b2`, ...
+- Release candidates: `1.5.0rc1`, `1.5.0rc2`, ...
 
-6. **Document reason** in release notes
-   - Add context about urgency and impact
-   - Include security advisory if applicable
+**Rules:**
+- Pre-release packages have restricted dependency resolution (only compatible releases)
+- Release with `allow-prereleases=true` if any transitive dependencies are also pre-releases
+- Pre-release `release-notes` job finds previous base version (e.g., `1.4.0`) or any prior version for changelog
 
-### Hotfix Naming Convention
+### Post-Release Versions
 
-PR titles should use: `hotfix(scope): brief description`
-- Examples: `hotfix(openai): fix token counting`, `hotfix(core): prevent memory leak`
+Format: `MAJOR.MINOR.PATCH.postN` (e.g., `1.5.0.post1`)
 
----
-
-## Release Workflow Inputs & Bypasses
-
-### Primary Inputs
-
-- **working-directory** (choice): Short package name (dropdown) or full path (workflow_call)
-- **working-directory-override** (string): Full path override (takes precedence)
-- **release-version** (string): Version to release; must match pyproject.toml
-- **dangerous-nonmaster-release** (boolean): Allow release from non-master branch (use only for hotfixes)
-- **allow-prereleases** (boolean): Allow prerelease dependencies during testing
-- **skip-prior-published-package-checks** (choice): Skip backward-compatibility checks for specific partners
-
-### Safety Model
-
-The release workflow uses **layered safety gates**:
-
-1. **Version verification** (build job)
-   - Validates version matches pyproject.toml
-   - Prevents duplicate publishes
-   - Fails closed if PyPI is unreachable
-
-2. **Pre-release checks** (pre-release-checks job)
-   - Runs unit tests, integration tests
-   - Checks for prerelease dependencies (stable releases must use stable deps)
-   - Tests minimum version support
-
-3. **TestPyPI validation** (test-pypi-publish job)
-   - Publishes to staging PyPI
-   - Allows manual verification before production release
-
-4. **Backward compatibility** (test-prior-published-packages-against-new-core)
-   - For core releases: validates against latest published partners
-   - Catches breaking changes to public APIs
-
-5. **External project testing** (test-dependents)
-   - For core/langchain_v1 releases: validates external projects still work
-   - Catches API breaks that unit tests might miss
-
-6. **Manual approval** (Release environment)
-   - Release job requires environment approval
-   - Adds human gate before production publish
+**Use cases:** Re-publishing a release with metadata fixes (rare; usually reserved for packaging corrections)
 
 ---
 
-## Versioning Policy
+## Lock File Management
 
-### Version Scheme
+### UV Lock Files
 
-LangChain uses **Semantic Versioning** with **PEP 440** normalization:
+**Location:** Each package has `uv.lock` at repository root and per-package:
+- `uv.lock` (root, monorepo-wide lock)
+- `libs/core/uv.lock`
+- `libs/langchain_v1/uv.lock`
+- `libs/partners/openai/uv.lock`
+- etc.
 
-- **MAJOR.MINOR.PATCH** — `1.5.3`
-- **Pre-release** — `1.5.0a1` (alpha), `1.5.0b2` (beta), `1.5.0rc3` (release candidate)
-- **Post-release** — `1.5.0.post1` (hotfix for already-released version)
+**Responsibility:**
+- Maintained by `uv` command-line tool
+- Tracks exact resolved versions of all dependencies and transitive deps
+- Committed to git for reproducible CI/CD and local builds
+- Updated when `pyproject.toml` dependencies change
 
-### Independent Versioning
+**Workflow:**
+1. Modify `pyproject.toml` (add/remove/update dependency constraints)
+2. Run `uv sync` or `make format` (which runs uv sync)
+3. Review `uv.lock` diff to verify no unexpected version changes
+4. Commit both `pyproject.toml` and updated `uv.lock`
 
-**Core packages are independently versioned:**
-- `langchain-core` — Core abstractions and interfaces
-- `langchain` — Main orchestration package
-- `langchain-text-splitters` — Text splitting utilities
-- `langchain_v1` — Legacy LangChain v0.x compatibility
-- `langchain-model-profiles` — Model configuration profiles
-- Partner packages — Each partner (openai, anthropic, etc.) versions independently
-
-**Version bumping rules:**
-- `feat:` → MINOR bump (new feature, backward-compatible)
-- `fix:` → PATCH bump (bug fix, backward-compatible)
-- `feat!:` or `fix!:` → MAJOR bump (breaking change)
-- `hotfix` → PATCH bump (emergency fix)
-
-### Breaking Changes
-
-**Breaking changes require MAJOR bump:**
-- API removals or renames
-- Behavior changes in existing APIs
-- Dependency version changes that affect end users
-- Signature changes in public functions
-
-**Document breaking changes:**
-- Note in PR description: "Breaking change: ..."
-- Include migration path for users
-- Add to release notes explicitly
+**CI Enforcement:**
+- Release workflow checks PyPI version existence before build (no stale lock resolutions)
+- Pre-release checks run with frozen lock (`UV_FROZEN=true`) to catch stale locks early
 
 ---
 
-## Matrix Testing & Performance Benchmarks
+## Test Organization
 
-### CodSpeed Benchmarks
+### Unit Tests
 
-For performance-critical packages, the `build` job includes CodSpeed benchmark configurations:
+**Location:** `tests/unit_tests/` per package
 
-- **libs/core**: Tested with walltime mode (default CPU simulation too slow)
-- **libs/partners/fireworks**: Walltime mode (~328s under CPU simulation)
-- **libs/partners/openai**: Walltime mode (6 benchmarks, ~6 min under CPU simulation)
-- Other packages: CPU simulation mode
+**Characteristics:**
+- Fast execution (typically <30 seconds)
+- No network calls or external API access
+- Use mocked responses for any external dependencies
+- Run via `make tests` or `pytest tests/unit_tests`
 
-Each package runs benchmarks on Python 3.13 with `uv run pytest --benchmark-compare ...`.
+**CI Trigger:**
+- Always runs on PR (if package changed)
+- Part of pre-release checks before publish
 
----
+**Example:** `libs/core/tests/unit_tests/test_message.py`
 
-## Documentation Automation: OpenWiki Update Workflow
+### Integration Tests
 
-### Workflow: `openwiki-update.yml`
+**Location:** `tests/integration_tests/` per package (especially partner packages)
 
-Automatically updates repository documentation from source code using OpenWiki agent.
+**Characteristics:**
+- Require live API credentials (OpenAI key, Anthropic key, etc.)
+- Call real external APIs and expect real responses
+- Run via `make integration_tests` with secrets from GitHub environment
+- Slower execution (may take minutes)
 
-**Trigger:**
-- Daily at 8:00 AM UTC via cron schedule
-- Manual trigger via `workflow_dispatch`
+**CI Trigger:**
+- **PR CI:** Only for `libs/partners/openai` using VCR cassette playback (no real API calls)
+- **Release:** Runs against partner packages in pre-release checks with live API keys
+- **Scheduled:** Daily 1 PM UTC for all default partner libraries
 
-**Permissions:** `contents: write`, `pull-requests: write`
+**VCR Cassettes:** Pre-recorded HTTP interactions stored in `tests/integration_tests/cassettes/` to allow running integration tests without live credentials in playback-only mode
 
-**Process:**
+### Extended Tests
 
-1. **Check out full repository history**
-   - Fetches full git history (`fetch-depth: 0`)
-   - Persists credentials: false for security
-   - Required for OpenWiki to diff HEAD against last documented commit
+**Location:** Additional test suites with heavy dependencies (ML models, databases, etc.)
 
-2. **Install dependencies**
-   - Set up Node.js 22
-   - Install OpenWiki 0.5.0 globally
-   - Installs optional Mermaid 11.16.0 and jsdom 29.1.1 for diagram validation
+**Characteristics:**
+- Defined per-package in `extended_testing_deps.txt`
+- Run via `make extended_tests`
+- Require additional dependencies beyond main test group
 
-3. **Run OpenWiki update**
-   - Executes `openwiki code --update --print`
-   - Uses Anthropic Claude Haiku 4.5 via `ANTHROPIC_API_KEY`
-   - Authenticates to LangSmith for connector pulls via `OPENWIKI_LANGSMITH_API_KEY`
-   - Optionally traces workflow run to LangSmith (for debugging)
-   - Continues even on error (`continue-on-error: true`)
+**CI Trigger:**
+- Only on packages that explicitly define extended tests
+- When `libs/core` changes (all packages depend on it, so extended tests ensure compatibility)
+- When `.github/` infrastructure changes (conservative safety measure)
 
-4. **Clean transient state**
-   - Removes `openwiki/.run.json` (temporary runtime state)
-   - Runs regardless of workflow outcome
-
-5. **Create pull request**
-   - Uses `peter-evans/create-pull-request` action
-   - Branch: `openwiki/update`
-   - Includes: `openwiki/`, `AGENTS.md`, `.github/workflows/openwiki-update.yml`
-   - Title/message: "docs: update OpenWiki"
-   - PR body includes OpenWiki outcome for visibility
-
-6. **Propagate failures**
-   - If OpenWiki fails, exits with code 1
-   - Preserves any partial progress from completed pages in the PR
-
-**Key Design:**
-- Preserves documentation from before failure (partial progress is valuable)
-- Next scheduled run uses updated baseline to avoid re-documenting unchanged code
-- Relies on full git history for accurate change detection
+**Example:** Partner packages may have extended tests for specialized integrations
 
 ---
 
-## Implementation Details & Key Files
+## GitHub Workflows Directory
 
-### Core Scripts
+### Complete Workflow Files
 
-- **`check_diff.py`** — Analyzes file changes, builds dependency graph, outputs test matrices
-- **`get_min_versions.py`** — Extracts minimum supported versions from `pyproject.toml`
-- **`check_prerelease_dependencies.py`** — Verifies stable releases don't depend on prereleases
-- **`pr-labeler.js`** — Implements file-based, size-based, and contributor-tier labels
-- **`pr-labeler-config.json`** — Configuration for file-to-label mappings
+**Core CI:**
+- `check_diffs.yml` — Primary PR CI with change detection and matrix generation
+- `_lint.yml` — Reusable lint job
+- `_test.yml` — Reusable unit test job
+- `_test_pydantic.yml` — Reusable Pydantic version compatibility job
+- `_compile_integration_test.yml` — Reusable integration test compile-check job
+- `_test_vcr.yml` — Reusable VCR cassette playback job
 
-### Reusable Workflows
+**Release & Publishing:**
+- `_release.yml` — Main release pipeline (build, test, publish to PyPI)
+- `openwiki-update.yml` — Daily documentation generation and PR creation
 
-- **`_lint.yml`** — Linting job (imported by check_diffs.yml)
-- **`_test.yml`** — Unit test job (imported by check_diffs.yml)
-- **`_test_pydantic.yml`** — Pydantic version compatibility (imported by check_diffs.yml)
-- **`_compile_integration_test.yml`** — Integration test compilation (imported by check_diffs.yml)
-- **`_test_vcr.yml`** — VCR cassette playback tests (imported by check_diffs.yml)
-- **`_release.yml`** — Release workflow (manually triggered or called by other workflows)
+**PR Automation:**
+- `pr_lint.yml` — Validates PR title follows Conventional Commits
+- `pr_labeler.yml` — Auto-applies labels based on contributor, files, size, title
 
-### Configuration
-
-- **`.github/scripts/pr-labeler-config.json`** — Maps file patterns to PR labels
-- **Extended test dependencies:** `<package>/extended_testing_deps.txt` — Additional dependencies for extended tests
-- **Minimum versions:** Declared in `pyproject.toml` under `[dependency-groups]` with PEP 440 constraints
-
----
-
-## Failure Modes & Recovery
-
-### PR CI Failures
-
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| `check_diff.py` crashes | New package type not handled | Update `check_diff.py` to recognize new `libs/*` structure |
-| Test matrix empty | No files changed (infrastructure-only PR) | Expected; CI passes without running tests |
-| Flaky test fails | Intermittent test failure | Re-run workflow or fix test (mark with `@pytest.mark.flaky`) |
-| Dependency conflict | New dependency incompatible with existing | Update `pyproject.toml` constraints |
-
-### Release Failures
-
-| Failure | Cause | Recovery |
-|---------|-------|----------|
-| Version already published | Version not bumped before release | Increment version in `pyproject.toml`, retry |
-| Prerelease dependency | Stable release depends on alpha package | Update dependency constraints or use `--prerelease=allow` (if deliberate) |
-| Min version tests fail | Minimum version doesn't satisfy constraints | Fix test, update constraints, or bump minimum version |
-| Partner integration tests fail | Partner API changed | Update partner integration code, or skip check with `skip-prior-published-package-checks` |
-| External project fails | External project broken by API change | Fix API or coordinate release with external project |
-
----
-
-## Best Practices
-
-### For Contributors
-
-1. **Limit PR scope** — Smaller PRs run faster and have clearer CI output
-2. **Update version before release** — Ensure `pyproject.toml` version matches release version
-3. **Test locally** — Run `make tests` and `make lint` before pushing
-4. **Check extended test status** — Extended tests catch integration issues early
-5. **Review integration test results** — Scheduled integration tests run daily; check results before merging
-6. **Use Conventional Commits** — Follow `type(scope): description` format for all PR titles
-
-### For CI Maintainers
-
-1. **Keep `check_diff.py` in sync** — Add new packages/directories to `LANGCHAIN_DIRS` or partners detection
-2. **Monitor flaky tests** — Use `@pytest.mark.flaky` for known intermittent failures
-3. **Update release options** — When adding a new package, update `_release.yml` dropdown options
-4. **Watch secret rotation** — API keys in partner integration tests rotate; update repository secrets when credentials expire
-5. **Review PR labeling rules** — Keep `pr-labeler-config.json` in sync with repository structure
-6. **Document release bypasses** — When using `dangerous-nonmaster-release` or `skip-prior-published-package-checks`, document why in PR description
+**Scheduled Tasks:**
+- `integration_tests.yml` — Daily integration tests with live APIs
 
 ---
 
 ## Troubleshooting
 
-### Why didn't my changes trigger tests?
+### Common CI Failures
 
-**Cause:** Change detection determined no packages were affected.
+#### "PyPI returned HTTP 404 checking version exists"
+- **Cause:** Network issue or PyPI outage during release build
+- **Fix:** Check PyPI status page; re-trigger release workflow
 
-**Debug:** Check `check_diff.py` logic:
-- Is your changed file under `libs/core`, `libs/langchain`, `libs/partners/XYZ`, etc.?
-- Are you editing `.github/` (should trigger core packages)?
-- Did you exceed 300 changed files (triggers all tests)?
+#### "PR title does not match Conventional Commits"
+- **Cause:** Title format doesn't match allowed types/scopes
+- **Fix:** Edit PR title to match: `type(scope): description` (e.g., `fix(core): resolve token issue`)
 
-**Fix:** Edit `check_diff.py` if a new directory structure isn't recognized.
+#### "Pre-release dependency detected"
+- **Cause:** Package depends on a pre-release version without `allow-prereleases=true`
+- **Fix:** Either remove pre-release deps or trigger release with `allow-prereleases=true`
 
-### Why is my package missing from the release dropdown?
+#### "Downloaded dist does not match checksums"
+- **Cause:** Artifact corrupted during upload/download
+- **Fix:** Re-trigger release workflow; artifacts are regenerated
 
-**Cause:** Package added to repo but not registered in `_release.yml`.
+#### "Previous tag not found"
+- **Cause:** Release notes job can't find prior version tag
+- **Fix:** Manually verify tag exists: `git tag | grep "package-name=="`; create if missing
 
-**Fix:** Add package name to `working-directory` options in `_release.yml` workflow_dispatch inputs.
+#### Flaky Integration Tests
+- **Cause:** Stale VCR cassettes, timeout issues, or API rate limits
+- **Fix:** 
+  - For VCR cassettes: Delete cassette file and re-record with live API
+  - For timeouts: Increase test timeout in relevant job
+  - For rate limits: Stagger test runs or use test accounts with higher limits
 
-### Why did integration tests pass locally but fail in CI?
+---
 
-**Cause:** 
-- Missing API key injected in CI (check secrets are defined)
-- Different Python/dependency versions
-- Network-dependent test with unstable external service
+## Related Pages
 
-**Debug:** Re-run integration tests manually with `workflow_dispatch` or check external service status.
-
-### Can I release from a branch other than master?
-
-**Yes, but dangerous:** Use `dangerous-nonmaster-release=true`. This should only be used for critical hotfixes. Always create a PR to master afterward to merge your hotfix back to main.
-
-### Why did OpenWiki documentation update fail?
-
-**Cause:** OpenWiki agent encountered an error during code analysis or synthesis.
-
-**Debug:**
-- Check the workflow run logs for the error message
-- OpenWiki creates a partial PR with completed pages (preserve this progress)
-- Next scheduled run will use the updated baseline to avoid re-documenting unchanged code
-
-**Fix:**
-- Review the error in logs
-- Fix the issue in the code or OpenWiki configuration
-- Re-run workflow manually or wait for next scheduled run
-
-### How do I refresh VCR cassettes for integration tests?
-
-**Cause:** Live API responses changed, and cassettes need updating.
-
-**Process:**
-1. In your local environment, set `VCR_RECORD_MODE=once` (or `new_episodes`)
-2. Set all required API keys (e.g., `OPENAI_API_KEY`)
-3. Run `make vcr_tests` to record new cassettes
-4. Commit updated cassette files (YAML in `tests/cassettes/`)
-5. CI will detect the cassette updates and include them in the PR
-
-**Note:** VCR cassettes are only used in playback-only mode in CI (no real API calls), so cassette updates require local recording.
+- [Dev Commands](./dev-commands.md) — Local equivalents to CI commands (`make test`, `make lint`, etc.)
+- [Unit Tests](../testing/unit-tests.md) — Test structure and organization
+- [Integration Tests](../testing/integration-tests.md) — Live API testing and VCR cassettes

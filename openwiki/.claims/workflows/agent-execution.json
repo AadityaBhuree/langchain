@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:749c5b8a9dc54f98b0e558c8a60ea05b9e8e69a523520501f718ad77d6b7b4a5",
+  "pageVersion": "sha256:ff4f62244105d043e5013addb061c744374ee4eaf6017397ba7477750452e80f",
   "claims": [
     {
       "id": "claim_0240415bda374dfcaaea98d68fe5e7b4",
@@ -13,16 +13,6 @@
         {
           "resource": "repo://libs/langchain_v1/langchain/agents/middleware/types.py#L349-L354",
           "version": "repo-lines-v1:sha256:c995df23d29c623277091b5c9a18504b94c75d83702467cccbe504b1ac99b777:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFjZWQyZjg0ZWIyYWYyZTEwM2QyMGNiMDBjY2ZmYzlmNzI3NmJlMWU3ZTc3ZDdlNzQ2M2U4ZjVjN2RhNjMxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzOTE4NzQ3OTQ1N2E1YjMzYjc0ZWU2Yjk2YjM4OWFmYWUwYTYyZmRjMDkzMjljZjhhZTgyMWQzNDc3MmE1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU1MDllNzI0MjBmNWM3NGRkY2MyYmE2YmY5NzI2Y2Y4Mjc4MDYzOWIzMTdlNTIzMDY4ODNiN2YyNDkyNjJlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE2ZDczZWY1MTNjNDcwNmU4YzA5MDNhOWI4OTdmZmQxZDdlYTU1NjNhMDYzZWQ5NTJlNThjMDM3NmQ4NWZjNiJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_e9becf91bbb04daf87e6bd3f5c826a16",
-      "statement": "create_agent() is the primary factory for constructing agents. It accepts a model (string or BaseChatModel), tools (BaseTool, callables, or dicts), optional system_prompt, middleware list, response_format, and execution configuration (checkpointer, store, debug). It returns a CompiledStateGraph that supports both sync (invoke/stream) and async (ainvoke/astream) execution.",
-      "evidence": [
-        {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L892-L1045",
-          "version": "repo-lines-v1:sha256:95ec9d7e14e22e1dc6f068eaa3246a9290e730715df1cd510e1445b1b17cd69d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjg5OTkzM2ZhODgwYTBlZjI2YzJhOGI0OTAwZTM3MTc0Nzg4YWRiNWFlYjA3YmVkNTczMjY0MmIwNDU1ZTBlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNmE3MTUyNTcyZWU4NGYxMDkwNmM3NGI5ZjJhOTI0MzRkZGFiMGUzYzQyODEzYjA0ZTU5N2VmY2VjOTUxYjI2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjBmZTg2NTMxMGRlMzMwZjE2YzQyZTY4ZjMwMWMzODNhZjg3MDk2NzVhYjYyN2E0OTcxNmY0YzQ2OWFiOGU0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0ZjE2MTA3ZTE5NjcwOTVkMDA0NTZmNTFkMzc1ZjYxYTQ1ZjkyN2U4YjAyOGRlMGZlNDUyMGIzNzM4OWMyMTU0In0"
         }
       ]
     },
@@ -209,20 +199,6 @@
       ]
     },
     {
-      "id": "claim_438664ff7ea4428ea82a823c5e0c5145",
-      "statement": "Agent initialization via create_agent() resolves the model, normalizes tools, sets up structured output, composes middleware, and constructs a LangGraph StateGraph that is compiled and returned as a CompiledStateGraph.",
-      "evidence": [
-        {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L1046-L1225",
-          "version": "repo-lines-v1:sha256:7b2b15fe379b6806fc2118fa05fb330f65fefcbb3a41610f2d1e47b725c9bfe9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMDQzOTNkNGIzNDM5OWQ3YWY4Y2QzNGY1NzUxM2FjZjQ5YjVhMzljM2YzMzQzMjMyM2Q2MGY4OGMxYjNhYmJhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyMWZmZjk2N2JiMTg2NmY0Y2FhMDJiM2Q3YmNiZWY3ZWU4YTYxN2M0ZDIyNTI3ZmQwMWFlYmJhOTJlYTBmNzRmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkOGVlODRmMzA5ZDlmMGY4ZTdkNmUwOTk3OGI3NzY2OGIwZDVlMDU1NzFlMTljZjJjNzBiY2FlZTUzYmEwYTJiIn0"
-        },
-        {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L892-L1045",
-          "version": "repo-lines-v1:sha256:95ec9d7e14e22e1dc6f068eaa3246a9290e730715df1cd510e1445b1b17cd69d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjg5OTkzM2ZhODgwYTBlZjI2YzJhOGI0OTAwZTM3MTc0Nzg4YWRiNWFlYjA3YmVkNTczMjY0MmIwNDU1ZTBlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNmE3MTUyNTcyZWU4NGYxMDkwNmM3NGI5ZjJhOTI0MzRkZGFiMGUzYzQyODEzYjA0ZTU5N2VmY2VjOTUxYjI2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjBmZTg2NTMxMGRlMzMwZjE2YzQyZTY4ZjMwMWMzODNhZjg3MDk2NzVhYjYyN2E0OTcxNmY0YzQ2OWFiOGU0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0ZjE2MTA3ZTE5NjcwOTVkMDA0NTZmNTFkMzc1ZjYxYTQ1ZjkyN2U4YjAyOGRlMGZlNDUyMGIzNzM4OWMyMTU0In0"
-        }
-      ]
-    },
-    {
       "id": "claim_fc397d71085347bb9b3d14f57abc51b9",
       "statement": "The agentic loop has three core phases: (1) Model Invocation with before_model and after_model hooks, (2) Conditional Routing based on tool_calls and jump_to state, (3) Tool Execution with wrap_tool_call middleware and routing back to model or to termination.",
       "evidence": [
@@ -339,6 +315,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-18T08:17:15.497Z"
+    "at": "2026-12-01T08:22:28.733Z"
   }
 }

@@ -3,6 +3,9 @@ type: "Getting Started"
 title: "LangChain Repository Quick Start"
 description: "Entry point for engineers: orient to the monorepo structure, run first tests, understand what to edit for common tasks, and route to major development areas."
 tags: [quickstart, getting-started, monorepo, setup, development, first-steps, cli-reference]
+verified:
+  - by: openwiki/0.5.0
+    at: 2026-12-01T08:22:28.733Z
 sources:
   - id: openwiki-source-4d1645cb6317345817452838
     resource: repo://.pre-commit-config.yaml
@@ -40,10 +43,7 @@ sources:
     resource: repo://libs/partners/openai/langchain_openai/__init__.py
   - id: openwiki-source-48ce5ee900993294d349b4e8
     resource: repo://libs/standard-tests/langchain_tests/__init__.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-24T08:17:18.845Z" }
-verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-24T08:17:18.845Z
+generated: { by: "openwiki/0.5.0", at: "2026-12-01T08:22:28.733Z" }
 ---
 
 ## Welcome to LangChain Development
@@ -60,7 +60,7 @@ LangChain is organized as a **three-layer architecture** in `/libs/`:
 
 ```
 /libs/
-├── core/              # langchain-core (v1.8.4): Base abstractions (Runnable, BaseChatModel, tools, prompts, messages)
+├── core/              # langchain-core (v1.8.6): Base abstractions (Runnable, BaseChatModel, tools, prompts, messages)
 ├── langchain/         # langchain-classic (v1.1.0): Legacy orchestration layer (no new features)
 ├── langchain_v1/      # langchain (v1.5.2): Agent orchestration, factory, middleware
 ├── partners/          # Provider-specific integrations (OpenAI, Anthropic, Ollama, etc.)
@@ -139,6 +139,8 @@ Pre-commit hooks run:
 - **Per-package formatting and linting** (ruff, mypy)
 - **Version consistency checks** across `pyproject.toml` files
 
+See [Dev Commands](/openwiki/operations/dev-commands.md) for more pre-commit details.
+
 ## Common Development Tasks
 
 ### Run Unit Tests
@@ -201,290 +203,68 @@ make integration_tests RECORD=true
 
 See [Integration Testing](/openwiki/testing/integration-tests.md) for detailed cassette management.
 
-### Full Local Validation
-
-Run this before pushing a PR:
-
-```bash
-# From your package directory
-make format && make lint && make test
-```
-
-Or in one line:
-
-```bash
-cd libs/core && make format lint test
-```
-
-For integration tests as well:
-
-```bash
-cd libs/langchain_v1 && make format lint test integration_tests
-```
-
 ## Quick Navigation to Major Areas
 
-Use the table below to route to detailed documentation:
+This routing table directs you to the right documentation for different tasks:
 
-| Task | Start Here | Key Concepts |
-|------|-----------|--------------|
-| **Build an agent** | [Agent Execution](/openwiki/workflows/agent-execution.md) | create_agent, AgentState, middleware composition, graph execution |
-| **Add a new LLM provider** | [Partner Pattern](/openwiki/integrations/partner-pattern.md) | ChatModel impl, message conversion, provider registration, standard tests |
-| **Integrate OpenAI (ChatGPT, o1, etc.)** | [OpenAI Integration](/openwiki/integrations/openai-provider.md) | ChatOpenAI, Responses API, vision, streaming, tool calling, Azure |
-| **Understand the architecture** | [Architecture Overview](/openwiki/architecture.md) | Three-layer design, dependency flow, core vs. orchestration vs. partners |
-| **Work with chat models** | [Chat Models](/openwiki/concepts/chat-models.md) | BaseChatModel protocol, streaming, tool binding, structured output |
-| **Initialize models dynamically** | [Model Initialization](/openwiki/workflows/model-initialization.md) | init_chat_model factory, provider:model syntax, fallback chains |
-| **Compose components (chains, pipelines)** | [Runnables](/openwiki/concepts/runnables.md), [Composability](/openwiki/workflows/composability.md) | Runnable protocol, \| operator, branching, retry, fallback |
-| **Work with tools** | [Tools](/openwiki/concepts/tools.md) | BaseTool, schema generation, tool calling, result handling |
-| **Stream responses** | [Streaming](/openwiki/streaming.md) | Token-by-token output, streaming across components |
-| **Enforce response formats** | [Structured Output](/openwiki/workflows/structured-output.md) | JSON schemas, response validation, typed outputs |
-| **Write middleware** | [Middleware](/openwiki/workflows/middleware.md) | Middleware types, composition, custom hooks |
-| **Trace agent execution** | [Agent Execution](/openwiki/workflows/agent-execution.md) | Runtime lifecycle, loop control, state transitions |
-| **Add observability** | [Callbacks](/openwiki/concepts/callbacks.md) | Callback manager, LangSmith integration, logging |
-| **Write unit/integration tests** | [Unit Testing](/openwiki/testing/unit-tests.md), [Integration Testing](/openwiki/testing/integration-tests.md) | Test structure, fixtures, mocking, VCR cassettes |
-| **Work with prompts** | [Prompts](/openwiki/concepts/prompts.md) | Templates, few-shot, variables, image handling |
-| **Understand message types** | [Messages](/openwiki/concepts/messages.md) | AIMessage, ToolMessage, content blocks, provider conversion |
-| **Use Model Context Protocol** | [MCP Integration](/openwiki/integrations/mcp-integration.md) | MCP servers, tool adapters, elicitation |
-| **Reference all file paths** | [Source Map](/openwiki/source-map.md) | Concept-to-path lookup table, directory structure |
-| **Check CI/CD workflows** | [CI/CD Workflows](/openwiki/operations/ci-workflows.md) | GitHub Actions, testing, linting, release process |
-| **Development command reference** | [Dev Commands](/openwiki/operations/dev-commands.md) | Detailed make targets, uv syntax, env setup |
+| Task | Go To | Why |
+|------|-------|-----|
+| **Build an agent** | [Agent Factory](/openwiki/agent-factory.md) + [create_agent workflow](/openwiki/workflows/agent-execution.md) | Understanding how `create_agent()` constructs state graphs and handles middleware |
+| **Add agent middleware** | [Middleware](/openwiki/reference/middleware.md) + [Middleware Workflow](/openwiki/workflows/middleware.md) | Intercepting model calls, tool execution, and agent lifecycle |
+| **Initialize a chat model** | [Chat Models](/openwiki/chat-models.md) + [Model Initialization Workflow](/openwiki/workflows/model-initialization.md) | Using `init_chat_model()` for dynamic provider discovery |
+| **Add a new LLM provider** | [Partner Pattern](/openwiki/integrations/partner-pattern.md) | Implementing `ChatModel` and integrating with LangChain |
+| **Build with OpenAI** | [OpenAI Provider Integration](/openwiki/integrations/openai-provider.md) | ChatOpenAI, function calling, structured output, Azure support |
+| **Build with MCP** | [MCP Integration](/openwiki/integrations/mcp-integration.md) | Connecting to Model Context Protocol servers |
+| **Chain and compose** | [Composability](/openwiki/concepts/runnables.md) + [Composability Workflow](/openwiki/workflows/composability.md) | Using Runnables for composable, reusable computation |
+| **Structure responses** | [Structured Output Workflow](/openwiki/workflows/structured-output.md) | Deterministic response marshaling via response_format |
+| **Handle callbacks** | [Callbacks Concept](/openwiki/concepts/callbacks.md) | Observability and event streaming |
+| **Understand messages** | [Messages Concept](/openwiki/concepts/messages.md) | Message types, role-based routing, metadata |
+| **Use tools** | [Tools Concept](/openwiki/concepts/tools.md) | BaseTool interface, schema generation, async execution |
+| **Understand prompts** | [Prompts Concept](/openwiki/concepts/prompts.md) | Prompt templates, variable substitution, composition |
+| **Write tests** | [Unit Testing](/openwiki/testing/unit-tests.md) + [Integration Testing](/openwiki/testing/integration-tests.md) | Test structure, mocking, fixtures, cassettes |
+| **Find code** | [Source Map](/openwiki/source-map.md) | Quick lookup by concept or workflow |
+| **Dive deep on architecture** | [Architecture](/openwiki/architecture.md) | System design, dependencies, component responsibilities |
 
-## Repository Structure at a Glance
+## Key Concepts at a Glance
 
-### Root Level
+### Three Layers—Stability and Specialization
 
-```
-/
-├── .github/              # GitHub Actions workflows (CI/CD)
-├── .pre-commit-config.yaml # Pre-commit hooks definition
-├── .vscode/              # VS Code settings
-├── libs/                 # Main monorepo workspace
-├── AGENTS.md             # Contributing guide (READ THIS BEFORE PR)
-└── README.md             # Top-level project overview
-```
+**langchain-core** (v1.8.6) defines stable abstractions that all implementations follow:
+- **Runnable[Input, Output]**: Composable units of computation (invoke, stream, batch, async variants)
+- **BaseChatModel**: Provider-agnostic chat model interface
+- **Messages**: Canonical message types (AIMessage, UserMessage, ToolMessage, etc.)
+- **BaseTool**: Tool abstraction with schema generation
+- **Prompts**: Template system with variable substitution
+- **Callbacks**: Observability and event streaming
 
-### Inside `/libs/`
+**langchain** (v1.5.2) provides high-level orchestration using LangGraph:
+- **Agent Factory** (`create_agent`): Builds compiled state graphs that call tools in loops
+- **Middleware System**: Pluggable hooks for intercepting model calls, tool execution, and lifecycle events
+- **Model Initialization** (`init_chat_model`): Dynamic provider discovery from "provider:model" identifiers
 
-**core/** — Base abstractions (langchain-core package)
-```
-core/
-├── langchain_core/
-│   ├── language_models/  # BaseChatModel and language model contracts
-│   ├── messages/         # Message types and content blocks
-│   ├── runnables/        # Runnable protocol and operators
-│   ├── tools/            # BaseTool and tool utilities
-│   ├── prompts/          # Prompt templates and few-shot
-│   ├── callbacks/        # Callback manager and handlers
-│   └── output_parsers/   # Output parsing and validation
-├── tests/unit_tests/     # Unit tests (no network)
-├── tests/integration_tests/ # Integration tests (live APIs)
-├── Makefile              # Build targets (test, lint, format)
-└── pyproject.toml        # Package deps and metadata
-```
+**partners** (langchain-openai, langchain-anthropic, etc.):
+- Implement core abstractions for specific providers
+- Released independently from core
+- Automatically discovered and loaded via `init_chat_model`
 
-**langchain/** — Legacy orchestration layer (langchain-classic v1.0.8, read-only)
-```
-langchain/
-├── langchain_classic/    # Legacy package (no new features)
-├── tests/
-├── Makefile
-└── pyproject.toml
-```
-
-**langchain_v1/** — Modern agent orchestration (langchain package v1.5.0)
-```
-langchain_v1/
-├── langchain/
-│   ├── agents/
-│   │   ├── factory.py    # create_agent function
-│   │   ├── middleware/   # Pluggable middleware hooks
-│   │   └── structured_output.py # Response schema
-│   ├── chat_models/
-│   │   └── base.py       # init_chat_model factory
-│   ├── mcp/              # Model Context Protocol
-│   └── ...
-├── tests/unit_tests/
-├── tests/integration_tests/
-├── tests/cassettes/      # VCR cassettes for HTTP mocking
-├── Makefile
-└── pyproject.toml
-```
-
-**partners/** — Provider integrations
-```
-partners/
-├── anthropic/            # ChatAnthropic (Claude)
-├── chroma/               # Chroma vector store
-├── deepseek/             # ChatDeepSeek
-├── exa/                  # Exa search integration
-├── fireworks/            # ChatFireworks
-├── groq/                 # ChatGroq
-├── huggingface/          # HuggingFace models/embeddings
-├── mistralai/            # ChatMistralAI
-├── nomic/                # Nomic embeddings
-├── ollama/               # ChatOllama (local models)
-├── openai/               # ChatOpenAI (Chat Completions & Responses APIs), embeddings
-├── openrouter/           # OpenRouter
-├── perplexity/           # Perplexity API
-├── qdrant/               # Qdrant vector store
-├── typesafe/             # TypeSafe integration
-├── xai/                  # Xai (Grok) integration
-└── ... (more providers as added)
-```
-
-Each partner has the same structure:
-```
-provider/
-├── langchain_{provider}/
-│   ├── __init__.py       # Exports ChatModel class
-│   ├── chat_models/
-│   │   └── base.py       # ChatModel implementation
-│   └── data/             # Model profiles
-├── tests/
-│   ├── unit_tests/       # Standard tests + custom
-│   └── integration_tests/
-├── pyproject.toml
-├── Makefile
-└── uv.lock
-```
-
-Some providers (like OpenAI) support advanced API modes—see [OpenAI Integration](/openwiki/integrations/openai-provider.md) for details on the Responses API and streaming with structured output.
-
-## Your First PR: A Workflow
-
-### 1. Pick a Task
-
-Decide what you want to work on using the [Quick Navigation](#quick-navigation-to-major-areas) table above. For first-time contributors:
-- **Easy**: Add a test, fix a type error, improve documentation
-- **Medium**: Add a new middleware hook, extend a tool interface
-- **Hard**: Add a new provider integration (follow [Partner Pattern](/openwiki/integrations/partner-pattern.md))
-
-### 2. Read the Contributing Guide
-
-Before coding, read:
-- **[AGENTS.md](repo://AGENTS.md)** — Conventions, style, and PR expectations
-- **Relevant wiki page** — Deep context on your area (see table above)
-
-### 3. Set Up Your Package
-
-```bash
-cd libs/{core|langchain_v1|partners/provider}
-uv sync --all-groups
-pre-commit install
-```
-
-### 4. Make Your Changes
-
-Follow the style and patterns you see in the codebase. Use type hints; write tests alongside code.
-
-### 5. Run Local Checks
-
-```bash
-make format lint test
-```
-
-All checks must pass before pushing.
-
-### 6. Commit and Push
-
-Follow [Conventional Commits](https://www.conventionalcommits.org/) format with scope (required):
-
-```bash
-git add .
-# Format: type(scope): description
-# Example: feat(core): add streaming support to BaseChatModel
-# Example: fix(openai): handle timeout errors gracefully
-git commit -m "type(scope): description"
-git push origin your-branch
-```
-
-See [AGENTS.md](repo://AGENTS.md) for commit conventions and branch naming (`<username>/<scope>/<description>`).
-
-Pre-commit hooks will run automatically. If they fail, fix and commit again.
-
-### 7. Open a Pull Request
-
-Link the PR to any relevant issue and reference the wiki pages you read in the description. The LangChain team will review and provide feedback.
-
-## Key Files to Know
-
-| File | Purpose |
-|------|---------|
-| `AGENTS.md` | Contributing guide, style, and conventions |
-| `libs/Makefile` | Monorepo-level make targets (lock, check-lock) |
-| `libs/{core,langchain_v1,partners/*/Makefile` | Per-package test, lint, format targets |
-| `.pre-commit-config.yaml` | Git hooks for code quality |
-| `pyproject.toml` (per-package) | Package metadata, dependencies, build config |
-
-## Troubleshooting
-
-### Tests Fail with Socket Errors
-Tests run with socket restrictions by default. If you need network access:
-- Write an integration test in `tests/integration_tests/` (see [Integration Testing](/openwiki/testing/integration-tests.md))
-- Or disable socket restrictions locally: `uv run --group test pytest --disable-socket=false ...`
-
-### Import Errors or Version Mismatches
-Regenerate lockfiles:
-```bash
-cd libs
-make lock
-```
-
-Or in a single package:
-```bash
-cd libs/core
-uv lock
-```
-
-### Type Checking Fails
-Run mypy to see detailed errors:
-```bash
-make type
-```
-
-Check the [Chat Models](/openwiki/concepts/chat-models.md) or [Runnables](/openwiki/concepts/runnables.md) pages for type signature patterns.
-
-### Pre-Commit Hooks Block Commit
-Pre-commit will auto-fix formatting and some issues. Re-stage and commit:
-```bash
-git add .
-git commit -m "..."  # Try again
-```
-
-If linting still fails, run `make lint` to see details and fix manually.
-
-## Quick Command Reference
-
-```bash
-# Setup
-uv sync --all-groups          # Install all dependencies
-pre-commit install            # Setup git hooks
-
-# Testing
-make test                      # Run unit tests
-make test TEST_FILE=path/     # Run specific test file
-make test_watch               # Watch mode (auto-rerun)
-make integration_tests        # Run integration tests
-
-# Code Quality
-make format                   # Format code (ruff)
-make lint                     # Check linting (ruff, mypy)
-make type                     # Type check only (mypy)
-
-# Lockfile Management
-cd libs && make lock          # Regenerate all lockfiles
-cd libs && make check-lock    # Verify lockfiles are up-to-date
-
-# All Before PR
-make format && make lint && make test
-```
+This layering ensures:
+- **Stability**: Core abstractions rarely change, allowing provider implementations to evolve
+- **Interoperability**: Any LLM provider can be swapped by implementing one interface
+- **Independent Release Cadence**: Partners can innovate without core dependencies
 
 ## Next Steps
 
-1. **Read [AGENTS.md](repo://AGENTS.md)** for contributing conventions
-2. **Pick a wiki page** from [Quick Navigation](#quick-navigation-to-major-areas) matching your task
-3. **Clone, setup, and make your first change**
-4. **Run `make format lint test`** to validate locally
-5. **Open a PR** and engage with the team
+1. **Run your first test**: `cd libs/core && make test`
+2. **Build a simple agent**: Read [Agent Execution Workflow](/openwiki/workflows/agent-execution.md)
+3. **Explore a provider**: Check [OpenAI Provider Integration](/openwiki/integrations/openai-provider.md)
+4. **Extend with middleware**: See [Middleware Composition](/openwiki/reference/middleware.md)
+5. **Deep dive**: Explore specific topics via the [Source Map](/openwiki/source-map.md)
 
-Welcome to LangChain! 🚀
+## Useful Links
+
+- **Main Documentation**: [LangChain Docs](https://docs.langchain.com/)
+- **GitHub Repository**: [langchain-ai/langchain](https://github.com/langchain-ai/langchain)
+- **LangSmith Console**: [LangSmith](https://smith.langchain.com/)
+- **LangGraph Docs**: [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)
+
+Happy coding! For questions, check the [LangChain Discord](https://discord.gg/langchain) or open an issue on GitHub.

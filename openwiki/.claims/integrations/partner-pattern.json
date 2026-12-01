@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bbac2579fb3098ee32ba773cd89ef222d3b0a3de4acad041add86e592a6365c2",
+  "pageVersion": "sha256:604d94332678c87cf8d5b643b78a2b176aaa82dc2410c33852d962a055fafa8f",
   "claims": [
     {
       "id": "claim_ce6852d27a0448efb1e79c96826e6363",
@@ -145,10 +145,24 @@
           "version": "repo-lines-v1:sha256:430ff327885286b34b897db605c5f97b4f50d118d04efd4619d0211252b34283:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NWQzZjRmNmJlNzRjOTY4MjViZmUxZTVkZGZjMTk2MjI1ZWRlZTBiM2FkZDU4YzYzMjhjMTQ4YWNiNmUyMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWIwOTBiY2QxNjIwZmE2MmVhZWUxNTdhNzRmY2E2MzVhYTI5ZTEyY2JmZmQ2MThiNTc5MmQ4N2JjMDNhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZjliNjc5ZDFhZjI0N2FkMTRlNjQ1NGRlMDAxZDdhZTg1Y2NiMTllNzk5ZDJhMzE0Mjg5OWI2MDkxNjE4NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZWVlMTI0Yzc2MzFiMWI4MTNkMjI2NzgwN2UzZDcxNzhiNjE3MWI3NGRjY2NjY2I1NGEzNTEwZDRhZTAwZjIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_6f9b91d7d53542c397a854d323399106",
+      "statement": "Partner packages register chat models via `init_chat_model()` using the `_BUILTIN_PROVIDERS` registry in `langchain.chat_models.base`, mapping provider keys to tuples of (module_path, class_name, creator_func) for unified instantiation without explicit imports.",
+      "evidence": [
+        {
+          "resource": "repo://libs/langchain_v1/langchain/chat_models/base.py#L100-L122",
+          "version": "repo-lines-v1:sha256:dad3c9747e8723f11fb4d86b5faa27d2165643f9857f0195c68fad27f6fb8d15:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMDk5ZjQyOGM2MTA5Nzg0N2ZmOGZkMTdjNjQ5MTAzYmM3MDNhOTgxOWI5OWQwOTEzZWZiZDI3MGZjNjE0YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ODVmYTNkMDYzZDIyY2I2Zjk1NGE0OWRjZTUzMmUzMWJhNjE0NTA4NDExOTFiYmI2MmYzYmEwYjE5NDI5MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxOTY2MDgyOTFhZjY5NzQ1YzViMmVhZDliM2ZhYjRkMjVkZjQ2MjZkNDNhMzQyYTA3ZjkyMGRiYzhiMmJiYWMifQ"
+        },
+        {
+          "resource": "repo://libs/langchain_v1/langchain/chat_models/base.py#L56-L99",
+          "version": "repo-lines-v1:sha256:a0432456fbcc294961073b737c0871eb2e1444b6649f4f39c8fd5af7d29f8834:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0OWFmODNkYjQ4ODc5YTQyYjVjNTliMmEyYmY3NThiYWY4YjFkMmQwNTJmOGRmN2VlNWNkOTIyMjJkYTM4NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkNzA5NGEwOTBkZDkxYjgwMmJjZWIxYWNkYzMwYWMyNTc5MjU4YTFjNjkxNTk4YWVmNjYyMDAyMWQ1NWMzMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhYzk3OTRjOTIxODcwZGVjNjU0YWU5YjU2ZDBiMDk3YWU0NDlhODU4NzE5Y2Q3MjhkZDI5N2ZhNjMyN2VhOTYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-24T08:17:18.845Z"
+    "at": "2026-12-01T08:22:28.733Z"
   }
 }

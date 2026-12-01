@@ -6,6 +6,8 @@ tags: [partner, integration, chat-model, tool-calling, structured-output, messag
 sources:
   - id: openwiki-source-c52037e7b642f7ac5a7642a8
     resource: repo://libs/core/langchain_core/language_models/chat_models.py
+  - id: openwiki-source-c479d4fffee5cf62576699e4
+    resource: repo://libs/langchain_v1/langchain/chat_models/base.py
   - id: openwiki-source-a12395e96060f062d8ec1ca2
     resource: repo://libs/partners/anthropic/langchain_anthropic/__init__.py
   - id: openwiki-source-1e66a9da38565f8901e651f4
@@ -16,10 +18,10 @@ sources:
     resource: repo://libs/partners/openai/pyproject.toml
   - id: openwiki-source-86b6689572ac828885d7d4b0
     resource: repo://libs/partners/README.md
-generated: { by: "openwiki/0.5.0", at: "2026-11-06T08:17:28.425Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-01T08:22:28.733Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-24T08:17:18.845Z
+    at: 2026-12-01T08:22:28.733Z
 ---
 
 # Partner Pattern: Provider Integration Framework
@@ -449,6 +451,71 @@ Partners are the extension point for:
 - **Custom message formats**: Non-standard blocks (Anthropic thinking, reasoning content) stored in `additional_kwargs` or content lists
 
 The core framework abstractions (BaseChatModel, BaseMessage, Runnable) remain stable; partners handle diversity at the integration boundary.
+
+## Model Registration via init_chat_model
+
+The `init_chat_model()` factory function (from `langchain.chat_models`) provides a unified entry point for instantiating chat models by provider name. Partner packages register their chat model classes in the `_BUILTIN_PROVIDERS` registry to enable convenient instantiation without explicit imports:
+
+```python
+# From langchain.chat_models.base
+_BUILTIN_PROVIDERS: dict[str, tuple[str, str, Callable]] = {
+    "openai": ("langchain_openai", "ChatOpenAI", _call),
+    "anthropic": ("langchain_anthropic", "ChatAnthropic", _call),
+    "azure_openai": ("langchain_openai", "AzureChatOpenAI", _call),
+    # ... more providers
+}
+```
+
+Each entry maps a **provider key** to a tuple of:
+
+1. **`module_path`**: The Python import path (e.g., `"langchain_openai"` or `"langchain_azure_ai.chat_models"`)
+2. **`class_name`**: The class to import (e.g., `"ChatOpenAI"`)
+3. **`creator_func`**: A callable that instantiates the class, typically `_call` or a custom factory
+
+### Usage
+
+```python
+from langchain.chat_models import init_chat_model
+
+# Use provider key; auto-detects from installed packages
+model = init_chat_model("gpt-4o", model_provider="openai")
+
+# Or specify full provider key with model in one string
+model = init_chat_model("openai:gpt-4o")
+
+# Keyword args pass through to the provider's constructor
+model = init_chat_model(
+    "gpt-4o",
+    model_provider="openai",
+    temperature=0.7,
+    api_key="..."
+)
+```
+
+### Adding a New Provider to the Registry
+
+To register a new partner package:
+
+1. **Define the class**: Subclass `BaseChatModel` (e.g., `class ChatMynewprovider(BaseChatModel)`)
+2. **Export from `__init__.py`**: Make the class importable from your package root
+3. **Add registry entry**: Send a PR to `langchain` adding an entry to `_BUILTIN_PROVIDERS`:
+
+```python
+"mynewprovider": ("langchain_mynewprovider", "ChatMynewprovider", _call),
+```
+
+Optionally, support a **custom creator function** if your package requires special initialization logic (e.g., model ID extraction):
+
+```python
+def _init_mynewprovider(cls: type[BaseChatModel], model: str, **kwargs) -> BaseChatModel:
+    return cls(model_id=model, **kwargs)
+
+_BUILTIN_PROVIDERS["mynewprovider"] = (
+    "langchain_mynewprovider",
+    "ChatMynewprovider",
+    _init_mynewprovider,
+)
+```
 
 ---
 

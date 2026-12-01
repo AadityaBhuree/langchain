@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:498b323936f3cf13ae2684b89ef0a205ca504683270370fb97cd88823c19daba",
+  "pageVersion": "sha256:256f354cb784c4f1e2314b18ce0d4affdb743c1f41a31a2e593b60e51b1009e5",
   "claims": [
     {
       "id": "claim_7425c73f5e4c4667b8babba66c3663a0",
@@ -56,19 +56,19 @@
     },
     {
       "id": "claim_3715231490364f3caa6ad55f21a58817",
-      "statement": "langchain-v1 (/libs/langchain_v1/) provides high-level agent orchestration through the Agent Factory (create_agent), agent middleware system, high-level chat model factory (init_chat_model), and LangGraph-based agent execution",
+      "statement": "langchain-v1 (/libs/langchain_v1/) provides high-level agent orchestration through the Agent Factory (create_agent), agent middleware system (20+ middleware implementations), high-level chat model factory (init_chat_model), and LangGraph-based compiled state graph execution",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py",
-          "version": "repo-file-v1:sha256:22c48a3478de99dabb06b413085e0e388e74ddb3681bd9892a373faa757cf8fe"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L915-L1050",
+          "version": "repo-lines-v1:sha256:1bbc4d76b31ca4cbe751c635a82a966ab6493ea436405fb4f4ed6c33148fdb93:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMjFhMGRmYWFhOGZkODQ3MzZhYjJkMjRlMTcwZGIwZjVhMDY0MjQ4ZTRhNGE5YzU5Y2MxODgzYmZiMzYwYzZkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1ODUyYjFjN2Q3M2QxYTNkZmFkNzgxMzQyM2ZjOWRmMjZkNGNhOWQwZjhkNDA4ZjMwNGE3YmNkNmIzNTM2OTQ4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0ZjNmMmIwNmNkYjQ3NzYwZjA3ZTRkYzEzNjVjNDRlMzYxY2RmZjBlMzQ1YmMyNjk5ZDExYTFhMTExMTBiMmZlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZjhmZDBiNGI4ZWZiOGFlY2M5MzdmNDJkMDg0MmIyNzg0Y2JhM2JmOTZmN2JlNDQ3MTE0Y2M2ODRmMWU0MTljIn0"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/middleware/__init__.py",
-          "version": "repo-file-v1:sha256:b442784cecad802b1e49de0766e8a4ed4d230b7e22abde800dc02d063b5231e6"
+          "resource": "repo://libs/langchain_v1/langchain/agents/middleware/__init__.py#L1-L60",
+          "version": "repo-lines-v1:sha256:74e6eda9cab1e3cad4e9a23cfe1c1e27ec4516d472a82ed741b0b54a54f868ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MDk5NTZjNGM1ODY0NzczM2FhNTcyNzQ5N2FiZTRlYWVkNjY0N2IyOTI0OTQyYjY1ZTFiMmY5Yzc5ZDVjZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NTBkNDA5NjFhZWU2MDg4NTM3YTMwYmI3NGViMjZlNzRlMGFkZDkxN2NkOGJiYmRlODNiOGY1NWJjZWQ2NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1M2Y1NDBiYmJiYzA3MWVjNWMxNzI4NTY3MTYyZWFjZjhhZTBhNzU4OWNiZGIzYzk5YjgxMGU3M2Y3NTY4NjEifQ"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/chat_models/__init__.py",
-          "version": "repo-file-v1:sha256:8f55d904d302f3579169ce5e2ece766b2401f1a4d7064d0fefc67e9c6fd818de"
+          "resource": "repo://libs/langchain_v1/langchain/chat_models/__init__.py#L1-L7",
+          "version": "repo-lines-v1:sha256:8f55d904d302f3579169ce5e2ece766b2401f1a4d7064d0fefc67e9c6fd818de:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZmYjc2YzM1MDg0YTUyZDVlM2RlMTU2MTllZGRlZTFiYTA0YTA4M2M2M2RjZGMxZGM4ZjgzYTE0OTc2NWE0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQxNzNkZDY3YzNmODBmOGJkY2MxMDIzZWEwYWI2NTU4ODhmNjVlNzE3NjhkMjc3OTI4MWE0MDUwNmU4YjIxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -148,11 +148,11 @@
     },
     {
       "id": "claim_ef277c441ad34123a521ed9902c3ff18",
-      "statement": "create_agent factory function constructs a compiled LangGraph state machine that orchestrates conversation flow between language model and tool execution with pluggable middleware composition, handling tool binding and structured output automatically",
+      "statement": "create_agent factory function constructs a compiled LangGraph state machine (CompiledStateGraph) that orchestrates conversation flow between language model and tool execution with pluggable middleware composition, automatic tool binding, and optional structured output handling",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py",
-          "version": "repo-file-v1:sha256:22c48a3478de99dabb06b413085e0e388e74ddb3681bd9892a373faa757cf8fe"
+          "resource": "repo://libs/langchain_v1/langchain/agents/factory.py#L895-L1050",
+          "version": "repo-lines-v1:sha256:c1dfbf48cc445f8b5995918b9e09675d25636625c1e7680e3b745b6553655b5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjg5OTkzM2ZhODgwYTBlZjI2YzJhOGI0OTAwZTM3MTc0Nzg4YWRiNWFlYjA3YmVkNTczMjY0MmIwNDU1ZTBlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1ODUyYjFjN2Q3M2QxYTNkZmFkNzgxMzQyM2ZjOWRmMjZkNGNhOWQwZjhkNDA4ZjMwNGE3YmNkNmIzNTM2OTQ4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjBmZTg2NTMxMGRlMzMwZjE2YzQyZTY4ZjMwMWMzODNhZjg3MDk2NzVhYjYyN2E0OTcxNmY0YzQ2OWFiOGU0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZjhmZDBiNGI4ZWZiOGFlY2M5MzdmNDJkMDg0MmIyNzg0Y2JhM2JmOTZmN2JlNDQ3MTE0Y2M2ODRmMWU0MTljIn0"
         }
       ]
     },
@@ -183,6 +183,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-24T08:17:18.845Z"
+    "at": "2026-12-01T08:22:28.733Z"
   }
 }

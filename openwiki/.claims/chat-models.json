@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:68ba198d053a041ea868346a50e305a05c5b3836eac5731fc11f7c005e096606",
+  "pageVersion": "sha256:dc535e8348cb905830a3b37e2a0cadff106591a41fd0d97cdfbed862844ebcf2",
   "claims": [
     {
       "id": "claim_d2cdcf05dd4149bb9ea0a5fb0d1568d8",
@@ -325,12 +325,12 @@
       "statement": "init_chat_model() is a unified factory function that instantiates chat models from any supported provider by provider name (e.g., 'openai:gpt-4o'). It automatically infers providers from model name patterns, dynamically imports provider packages, handles missing dependencies with helpful error messages, and supports both fixed models and configurable runtime models via the configurable_fields parameter.",
       "evidence": [
         {
-          "resource": "repo://libs/langchain_v1/langchain/chat_models/base.py#L197-L533",
-          "version": "repo-lines-v1:sha256:3df9d252963906fa9c33097443f7ef91c28fc0ef668eda39afaf38ad146ac4b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjMGJkMGU5MWM5OWQ0OGMwMmRmY2I5YjBmZThmMzBkMmExOTU2NGQ0OGNhZDliYWEzODNjMTI2NTE5NWEyMDhlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3OTEzMDlkNzIyOWZhMmUzMzA3NjdhYTk5OGVlMTUwY2U5MjJjOTQzYTA0ZmZiY2FmMTRhY2FmMWRhOGViZDI3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhZWFiOTFlMjc4N2Y5NGI3ZjQ1NDgwMWI5YmFhOTEyNWZkMTM0ZDM3NzRhNGZlNTI3OTdjNWQzMzVkYjBjOTQ4In0"
+          "resource": "repo://libs/langchain_v1/langchain/chat_models/base.py#L232-L533",
+          "version": "repo-lines-v1:sha256:08bba62005e32ac3e59da73100d43a2af769987805ae21f6ce86b6e8360c6aa6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjMGJkMGU5MWM5OWQ0OGMwMmRmY2I5YjBmZThmMzBkMmExOTU2NGQ0OGNhZDliYWEzODNjMTI2NTE5NWEyMDhlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkYmQwZGRjODY4NDU5ZDZiZTdhMDFkZjZmNDg1MDkwZDc4ZWYzZDhjNzM2YjhmNTNiZjE2YWZlMTIyNmU3ODFiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhZWFiOTFlMjc4N2Y5NGI3ZjQ1NDgwMWI5YmFhOTEyNWZkMTM0ZDM3NzRhNGZlNTI3OTdjNWQzMzVkYjBjOTQ4In0"
         },
         {
-          "resource": "repo://libs/langchain_v1/langchain/chat_models/base.py#L232-L360",
-          "version": "repo-lines-v1:sha256:14a1694d8dbf0cf5df0c05dc6d5f39b3a7a5b65c9c2591b6be8397385b322ab6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjMGJkMGU5MWM5OWQ0OGMwMmRmY2I5YjBmZThmMzBkMmExOTU2NGQ0OGNhZDliYWEzODNjMTI2NTE5NWEyMDhlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkYmQwZGRjODY4NDU5ZDZiZTdhMDFkZjZmNDg1MDkwZDc4ZWYzZDhjNzM2YjhmNTNiZjE2YWZlMTIyNmU3ODFiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZWI3ZTdkYjI5NzEyNTc3YTg3MmEzMWFiYjk0YjcwMjgwZDk3ODgzMjg0OTA1MzkzNWE3NTVkMWZhNThhOWM0In0"
+          "resource": "repo://libs/langchain_v1/langchain/chat_models/base.py#L547-L612",
+          "version": "repo-lines-v1:sha256:012175dbc1f20b97efc48b99581f2a1f6600f6f54dac0bb2205c4c378973dc58:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NjVhMDM2OTVmYTJkMWU0YmU3OWZhYzhmMDNhOGMzOTU2OTI3OTcwMjY0MTMxNDU5NDUzMDc3ZmU0ZjM1NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNTMyODkxMmQzMWM2MTZhZWI3NzBhM2M1YmI3ZmIxZTE0OTI3MTRiNjQyNThjOTdhZjJlYmM0MDIxNTdkMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NDYyNWU5ZDM2NzE3MzMyNTQxNzFiOWJlNzQ0MjQwMDM4YWU3YTIyZWE2ZTlhNTc3ZmY0ZDY0ZDI2NTkxYzMifQ"
         }
       ]
     },
@@ -409,6 +409,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-24T08:17:18.845Z"
+    "at": "2026-12-01T08:22:28.733Z"
   }
 }

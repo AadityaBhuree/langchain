@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ba605826dead2fbfc7226bfdb99b1cfb37b7839d39ee59e82fececf675ed7e3a",
+  "pageVersion": "sha256:76c93f1b6938ba90016d6612cf58a3dfb8facce12b78089afe480f35389c6398",
   "claims": [
     {
       "id": "claim_37a46b11c73844ac8d4d5ee6f2f737c6",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://libs/langchain_v1/langchain/agents/factory.py",
-          "version": "repo-file-v1:sha256:22c48a3478de99dabb06b413085e0e388e74ddb3681bd9892a373faa757cf8fe"
+          "version": "repo-file-v1:sha256:0a287d547df87cdc772140e54afdadd0c5c36351d2ee953aa47259f159e595d5"
         },
         {
           "resource": "repo://libs/langchain_v1/langchain/agents/middleware/types.py",
@@ -97,6 +97,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-18T08:17:15.497Z"
+    "at": "2026-12-01T08:22:28.733Z"
   }
 }

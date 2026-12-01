@@ -22,10 +22,10 @@ sources:
     resource: repo://libs/langchain_v1/langchain/agents/factory.py
   - id: openwiki-source-ec30ab6256dd50cc670919f6
     resource: repo://libs/langchain_v1/langchain/agents/structured_output.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-18T08:17:15.497Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-01T08:22:28.733Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-18T08:17:15.497Z
+    at: 2026-12-01T08:22:28.733Z
 ---
 
 ## Overview
@@ -38,6 +38,45 @@ verified:
 4. **Agent framework strategies**—when building agents with `create_agent()`, use `ToolStrategy`, `ProviderStrategy`, or `AutoStrategy` to enforce structured responses with automatic retry and error handling.
 
 These patterns combine to enable reliable data extraction, API response generation, entity classification, and form filling workflows where the model's output type and shape are known and enforced.
+
+## Workflow Overview: Structured Output in Agents
+
+```mermaid
+flowchart TD
+    A["User provides response_format<br/>raw schema or Strategy"] --> B{Strategy Type?}
+    B -->|AutoStrategy or raw schema| C["Normalize to AutoStrategy"]
+    B -->|ToolStrategy| D["Use ToolStrategy directly"]
+    B -->|ProviderStrategy| E["Use ProviderStrategy directly"]
+    C --> F["At agent invocation time<br/>check model capabilities"]
+    D --> G["Setup Phase<br/>Create StructuredTools"]
+    E --> H["Setup Phase<br/>No pseudo-tools needed"]
+    F --> I{Model supports<br/>provider-native?}
+    I -->|Yes| J["Use ProviderStrategy"]
+    I -->|No| K["Use ToolStrategy"]
+    J --> H
+    K --> G
+    G --> L["Add tools to model<br/>set tool_choice=any"]
+    H --> M["Bind response_format<br/>to model kwargs"]
+    L --> N["Invoke model"]
+    M --> N
+    N --> O["Model returns AIMessage"]
+    O --> P{Strategy in use?}
+    P -->|ToolStrategy| Q["Extract tool call arguments<br/>parse via TypeAdapter"]
+    P -->|ProviderStrategy| R["Extract JSON from message<br/>parse via json.loads<br/>validate via TypeAdapter"]
+    Q --> S{Validation success?}
+    R --> T{Parsing/Validation success?}
+    S -->|No| U{handle_errors enabled?}
+    T -->|No| V["Raise StructuredOutputValidationError"]
+    U -->|Yes| W["Add ToolMessage with error<br/>retry with model"]
+    U -->|No| V
+    W --> N
+    S -->|Yes| X["Parse successful"]
+    T -->|Yes| X
+    X --> Y["Store in structured_response<br/>agent state field"]
+    V --> Z["Exception propagates"]
+```
+
+Agent structured output workflow: from strategy selection through model invocation, response extraction, parsing, validation, and state storage.
 
 ---
 

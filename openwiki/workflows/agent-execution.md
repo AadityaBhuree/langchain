@@ -3,15 +3,15 @@ type: "Workflow"
 title: "Agent Execution: Agentic Loops and State Management"
 description: "Detailed walkthrough of agent lifecycle, execution loops, state management, tool calling, error handling, and observability in LangChain agents."
 tags: ["agents", "agentic-loop", "middleware", "tool-calling", "state-management", "observability"]
-verified:
-  - by: openwiki/0.5.0
-    at: 2026-11-18T08:17:15.497Z
 sources:
   - id: openwiki-source-71e882e1ac9757ea8e959a7c
     resource: repo://libs/langchain_v1/langchain/agents/factory.py
   - id: openwiki-source-03e8ca0eebe37feda8566793
     resource: repo://libs/langchain_v1/langchain/agents/middleware/types.py
 generated: { by: "openwiki/0.5.0", at: "2026-11-06T08:17:28.425Z" }
+verified:
+  - by: openwiki/0.5.0
+    at: 2026-12-01T08:22:28.733Z
 ---
 
 # Agent Execution: Agentic Loops and State Management
